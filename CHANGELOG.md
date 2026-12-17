@@ -10,6 +10,10 @@ upgrading.
 
 ## [Unreleased]
 
+### Changed
+
+- fancy-conformance range moved to ^0.64.0 (dev-only; was 0.62). Test-only; no runtime change, nothing to do.
+
 ## [0.67.0] - 2026-11-26
 
 0.67.0 was dated 2026-11-19 but never tagged, so it was never published. It is
