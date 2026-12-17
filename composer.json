@@ -29,7 +29,7 @@
         "php": "^8.4"
     },
     "require-dev": {
-        "laravel/ai": "^0.9",
+        "laravel/ai": "^1.2.4",
         "laravel/framework": "^13.0",
         "pestphp/pest": "^5.0",
         "particle-academy/prism": ">=0.114 <1.0",

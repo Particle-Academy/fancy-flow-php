@@ -13,6 +13,22 @@ upgrading.
 ### Changed
 
 - fancy-conformance range moved to ^0.64.0 (dev-only; was 0.62). Test-only; no runtime change, nothing to do.
+- `laravel/ai` dev range moved from `^0.9` to `^1.2.4` (resolves to 1.6.0 today). The shipped
+  `LaravelAiLlmClient` adapter needed no code change: `Laravel\Ai\agent(schema: …)`,
+  `StructuredAnonymousAgent`, `StructuredAgentResponse::$structured` and
+  `prompt(provider:, model:)` are the same in 1.x, and both adapter tests run against
+  1.6.0's fake gateway. Approved by the owner on 2026-12-17
+  (q_e1718253-576b-4a1b-8576-34d54a28f5a6). `laravel/ai` stays `suggest`-only; this
+  package never installs it for you.
+
+### Security
+
+- Advisory PKSA-q4kk-fdbg-szk2 affects `laravel/ai` <=0.11.2 and 1.0.0 to 1.2.3, and Composer
+  refuses to install those releases. This package's test suite now runs on `laravel/ai`
+  `^1.2.4`, and CI installs dependencies again (it had failed at that step since
+  2026-11-27). **What a consumer must do:** if your app installs `laravel/ai` for the
+  `llm_router` adapter, upgrade it to 1.2.4 or later (`composer require laravel/ai:^1.2.4`).
+  The adapter works on 1.x unchanged. If you don't use `laravel/ai`, do nothing.
 
 ## [0.67.0] - 2026-11-26
 
