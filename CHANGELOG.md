@@ -10,6 +10,8 @@ upgrading.
 
 ## [Unreleased]
 
+## [0.67.1] - 2026-12-24
+
 ### Changed
 
 - fancy-conformance range moved to ^0.64.0 (dev-only; was 0.62). Test-only; no runtime change, nothing to do.
@@ -23,6 +25,13 @@ upgrading.
 
 ### Security
 
+- Recorded node inputs now hide every key that ends in a credential word, in any spelling:
+  `remember_token`, `idToken`, `session_token`, `signingKey`, `Proxy-Authorization` and the
+  like. Before, `token` was hidden only as a whole key or in a few listed pairs, so those
+  values were stored readable in the run history. Paging cursors (`nextPageToken`,
+  `syncToken`, `continuationToken`) stay readable, and execution still receives the original
+  values. **What a consumer must do:** upgrade. Rows recorded earlier are not rewritten: if your
+  workflows pass such keys, clear the old `inputs` and replace the credentials.
 - Advisory PKSA-q4kk-fdbg-szk2 affects `laravel/ai` <=0.11.2 and 1.0.0 to 1.2.3, and Composer
   refuses to install those releases. This package's test suite now runs on `laravel/ai`
   `^1.2.4`, and CI installs dependencies again (it had failed at that step since

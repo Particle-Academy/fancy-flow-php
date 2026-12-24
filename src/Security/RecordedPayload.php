@@ -22,13 +22,24 @@ final class RecordedPayload
 
     private const MAX_STRING_BYTES = 16_384;
 
-    /** @var list<string> */
-    private const SENSITIVE_KEYS = [
-        'api_key', 'apikey', 'auth', 'authorization', 'client_secret',
-        'cookie', 'credential', 'credentials', 'password', 'passwd',
-        'passphrase', 'private_key', 'refresh_token', 'access_token',
-        'secret', 'set_cookie', 'token',
+    /**
+     * A key is sensitive when it ENDS with one of these, compared in lower case
+     * with separators removed, so idToken, id_token and ID-Token are one key.
+     *
+     * @var list<string>
+     */
+    private const SENSITIVE_ENDINGS = [
+        'password', 'passwd', 'passphrase', 'secret', 'token', 'apikey',
+        'privatekey', 'signingkey', 'encryptionkey', 'credential',
+        'credentials', 'cookie', 'authorization',
     ];
+
+    /**
+     * Cursors that end in "token" and grant nothing.
+     *
+     * @var list<string>
+     */
+    private const CURSOR_ENDINGS = ['pagetoken', 'synctoken', 'continuationtoken'];
 
     /**
      * @param array<string|int,mixed> $value
@@ -108,16 +119,20 @@ final class RecordedPayload
 
     private static function isSensitiveKey(string $key): bool
     {
-        $snake = preg_replace('/([a-z0-9])([A-Z])/', '$1_$2', $key) ?? $key;
-        $normalized = strtolower((string) preg_replace('/[^a-zA-Z0-9]+/', '_', $snake));
-        $normalized = trim($normalized, '_');
+        $squashed = strtolower((string) preg_replace('/[^a-zA-Z0-9]+/', '', $key));
 
-        if (in_array($normalized, self::SENSITIVE_KEYS, true)) {
+        if ($squashed === 'auth') {
             return true;
         }
 
-        foreach (['_password', '_passwd', '_passphrase', '_secret', '_access_token', '_refresh_token', '_api_key', '_private_key', '_client_secret', '_credential', '_credentials'] as $suffix) {
-            if (str_ends_with($normalized, $suffix)) {
+        foreach (self::CURSOR_ENDINGS as $ending) {
+            if (str_ends_with($squashed, $ending)) {
+                return false;
+            }
+        }
+
+        foreach (self::SENSITIVE_ENDINGS as $ending) {
+            if (str_ends_with($squashed, $ending)) {
                 return true;
             }
         }
