@@ -23,6 +23,17 @@ upgrading.
   (q_e1718253-576b-4a1b-8576-34d54a28f5a6). `laravel/ai` stays `suggest`-only; this
   package never installs it for you.
 
+### Fixed
+
+- **Catalogue examples are ones the engine can evaluate.** Two were not:
+  `tool_use` arguments and `transform` expression mode. They used object
+  literals or operators, but `{{ }}` resolves one path and nothing else, so a
+  copied example gave the node nothing and reported nothing. The examples are now
+  plain paths, the descriptions say how to build an object (a `transform` in
+  fields mode), and a test evaluates every example. Text only: evaluation is
+  unchanged. **What to do:** if a workflow copied one of them, that field has been
+  empty; build the object in a `transform` step and point the field at it.
+
 ### Security
 
 - Recorded node inputs now hide every key that ends in a credential word, in any spelling:
