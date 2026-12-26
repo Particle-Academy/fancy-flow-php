@@ -366,7 +366,7 @@ final class FlowAuthoring
      * (deterministic echo/in-memory fakes — no network, no API keys). Refuses to
      * run a graph that fails import.
      *
-     * @param array<string,array<string,mixed>> $initialInputs keyed by node id then port
+     * @param array<string,array<string,mixed>> $initialInputs what each entry node receives, keyed by node id: the fields themselves, not wrapped in a port name
      * @return array<string,mixed>
      */
     public function run(DraftWorkflow $draft, array $initialInputs = []): array

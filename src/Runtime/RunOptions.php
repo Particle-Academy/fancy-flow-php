@@ -13,7 +13,8 @@ final class RunOptions
     /**
      * @param int|null                              $timeoutMs     Stop the run after this many ms. Null = no timeout.
      * @param AbortSignal|null                      $signal        Cooperative cancellation. Checked before each node.
-     * @param array<string,array<string,mixed>>     $initialInputs Inputs seeded to entry nodes, keyed by node id then port.
+     * @param array<string,array<string,mixed>>     $initialInputs What each entry node receives, keyed by node id: the fields themselves, as a
+     *                                                             real start sends them, not wrapped in a port name like `out`.
      * @param array<string,mixed>                   $props         Values for the inputs the GRAPH declares, passed by NAME.
      *                                                             `initialInputs` is keyed by node id, so a caller had to know the
      *                                                             trigger was called `t` and a rename broke every caller while the
