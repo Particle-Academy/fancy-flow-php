@@ -5,9 +5,8 @@ declare(strict_types=1);
 use FancyFlow\Tests\Support\GraphCase;
 use ParticleAcademy\Conformance\Conformance;
 
-$root = getenv('FANCY_FLOW_ROUTING_CONFORMANCE_ROOT');
 $ids = ['0043-router-object-routes', '0044-router-host-decision', '0045-subflow-unmapped-output', '0046-subflow-unmapped-stream', '0047-subflow-unmapped-both'];
-$rows = array_values(array_filter(Conformance::cases('flow/graph-runs', $root ?: null),
+$rows = array_values(array_filter(Conformance::cases('flow/graph-runs'),
     static fn (array $row): bool => in_array($row['id'], $ids, true)));
 
 it('requires every new shared routing row without copying its expected value', function () use ($rows, $ids): void {

@@ -12,10 +12,11 @@ upgrading.
 
 ### Added
 
-- Test-only routing and subflow coverage from the pinned upcoming conformance fixtures: host-supplied workflow definitions and route choices, with controls that detect ignored inputs. Runtime code and the released fixture pin are unchanged.
+- Test-only routing and subflow coverage from the released fancy-conformance 0.72.0 fixtures: host-supplied workflow definitions and route choices, with controls that detect ignored inputs. Runtime code is unchanged.
 
 ### Changed
 
+- Tests: use fancy-conformance 0.72.0 from Packagist and remove the temporary fixture checkout. No runtime change; nothing to do.
 - Tests: the fancy-conformance pin moved from 0.70.0 to 0.71.0 (dev-only). No runtime change; nothing to do.
 - Tests: the fancy-conformance pin moved from 0.64.0 to 0.70.0 (dev-only). No runtime change; nothing to do.
 
